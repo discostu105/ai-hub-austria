@@ -531,6 +531,7 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 
 .call .code { margin: 1rem 0 0; }
 .call dl div { grid-template-columns: 5rem minmax(0, 1fr); }
 .call > p { max-width: var(--measure); margin: 1rem 0 0; overflow-wrap: anywhere; }
+.call > ul { overflow-wrap: anywhere; }
 .call .stamp { margin-top: 0.5rem; color: var(--muted); font-size: 0.875rem; }
 .dmain > .note { max-width: var(--measure); margin-top: 2.25rem; color: var(--muted); font-size: 0.9375rem; }
 .note a { margin-right: 1rem; white-space: nowrap; }
