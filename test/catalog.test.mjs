@@ -184,7 +184,8 @@ test('MCP worker serves the site from assets and reads the catalog from them', a
   assert.equal(await (await worker.fetch(new Request('https://x/'), { ASSETS })).text(), 'page');
   const res = await worker.fetch(new Request('https://x/mcp', { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'search_catalog', arguments: { query: 'wetter' } } }) }), { ASSETS });
   assert.equal(JSON.parse((await res.json()).result.content[0].text).results[0].id, 'a');
-  assert.deepEqual(asked, ['/', '/api/v1/search-index.json', '/api/v1/resources.json']);
+  assert.deepEqual(asked.slice(0, 3), ['/', '/api/v1/search-index.json', '/api/v1/resources.json']);
+  assert.deepEqual(asked.slice(3), ['/api/v1/datensatzsuche.json', '/api/v1/datensatzsuche.ndjson'], 'missing dataset files do not break the search');
   const plain = await (await worker.fetch(new Request('https://x/api/v1/search?q=rain&auth=none'), { ASSETS })).json();
   assert.deepEqual([plain.query, plain.results[0].id, plain.results[0].matching_resources], ['rain', 'a', ['Regenmengen']]);
   assert.equal((await worker.fetch(new Request('https://x/api/v1/search', { method: 'POST' }), { ASSETS })).status, 405);
@@ -223,7 +224,7 @@ test('describe: data.gv.at datasets, with untrusted fields cleaned', () => {
 
 test('MCP: search_resources', async () => {
   const call = async (args) => (await handleRpc({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'search_resources', arguments: args } }, served)).result;
-  const list = async (args) => JSON.parse((await call(args)).content[0].text);
+  const list = async (args) => JSON.parse((await call(args)).content[0].text).results;
   const zoning = await list({ query: 'Flächenwidmung Linz', limit: 3 });
   assert.equal(zoning[0].entry_id, 'doris-geodienste');
   assert.match(zoning[0].title, /Flächenwidmung/);

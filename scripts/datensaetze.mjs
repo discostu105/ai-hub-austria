@@ -1,6 +1,7 @@
 // Index of all datasets at data.gv.at, one row per dataset, as one Parquet file per week. links.mjs reads the datasets
 // and calls writeSnapshot(). The files are too large for the Git history, so the pipeline uploads them to GitHub Releases,
 // one release per year, and only then takes over the list in catalog/datensaetze.json. The website needs nothing but this list.
+// The rows that lead to data also go into catalog/datensatzsuche.json, shortened. The search of the MCP server is built from it.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { zstdCompressSync } from 'node:zlib';
@@ -26,10 +27,13 @@ const FORMATS = {
 };
 // Endings of programs on a server say nothing about what they deliver.
 const PROGRAMS = new Set(['PHP', 'ASHX', 'ASP', 'ASPX', 'JSP', 'WXE', 'SEARCH']);
+// "TXT" is also what the portal says about a packed timetable. If the address ends in one of these, the address is right.
+const CLEAR_ENDINGS = new Set(['ZIP', 'CSV', 'JSON', 'GEOJSON', 'GPKG', 'XLSX', 'XLS', 'XML']);
 export function formatName(label, url = '') {
   const ending = /\.([a-z][a-z0-9]{1,7})$/i.exec(URL.parse(url)?.pathname ?? '')?.[1].toUpperCase();
   const name = clean(label, 40).toUpperCase().replace(/^\./, '').replace(/\s*\(W[FM]S\)$/, '').replace(/^EXTERNAL$/, '') || (PROGRAMS.has(ending) ? '' : ending);
-  return name ? FORMATS[name] ?? name : null;
+  const format = name ? FORMATS[name] ?? name : null;
+  return format === 'TXT' && CLEAR_ENDINGS.has(ending) ? ending : format;
 }
 
 // Every address of a dataset once, in the order of the portal, only those that can be called.
@@ -37,7 +41,8 @@ export function filesOf(raw) {
   const files = new Map();
   for (const d of raw.distributions ?? []) {
     for (const u of [...first(d.access_url), ...first(d.download_url)]) {
-      const url = u.trim();
+      // Some addresses were copied out of a web page together with its escapes.
+      const url = u.trim().replaceAll('&amp;', '&');
       if (isPublicUrl(url) && !files.get(url)) files.set(url, formatName(d.format?.label, url));
     }
   }
@@ -147,6 +152,56 @@ export function rowMaker(places, gone = new Set()) {
   };
 }
 
+// The rows an agent may want to find: they have data, or a map service, which counts as a picture above.
+const SERVICES = new Set(['WMS', 'WMTS', 'WFS']);
+const isService = (f) => SERVICES.has(f.format) || /[?&]service=w(?:ms|mts|fs)\b/i.test(f.url);
+const MAX_LINKS = 3;
+// Marks for the machinery of the EU, on hundreds of datasets that have nothing in common.
+const EMPTY_KEYWORDS = /^(?:hvd|high.?value.?datasets?|national|regional|lokal|inspire(?:identifiziert)?|opendata|open data|ogd|daten|österreich)$/i;
+
+// Notices, guidelines and tenders that the state publishes as XML. They are texts, but look like data.
+const NOTICES = /^Preiskundmachung|^Kundmachung des|^Metadatensatz zur Kerndaten|^Lieferung von \d|Arbeitsrichtlinie|Verhandlungsschrift/;
+
+// The links worth calling: the file with the data first, then one address per format.
+export function bestLinks(files, main = mainFile(files)) {
+  const own = ownFiles(files);
+  const useful = own.filter((f) => isData(f) || isService(f));
+  const seen = new Set();
+  return [...useful.filter((f) => f.url === main), ...useful.filter((f) => f.format), ...useful, ...own]
+    .filter((f) => !seen.has(f.format) && seen.add(f.format)).slice(0, MAX_LINKS);
+}
+
+// One row of the index in the short form the search needs, or null if it leads to no data.
+export function searchRow(row) {
+  const files = row.links.map((url, i) => ({ url, format: row.formate[i] ?? null }));
+  if (!row.titel || row.links_tot || row.art === 'budget' || NOTICES.test(row.titel) || !(row.art === 'daten' || files.some(isService))) return null;
+  const links = bestLinks(files, row.daten_url);
+  return {
+    id: row.id,
+    title: clean(row.titel, 160),
+    publisher: row.herausgeber ?? undefined,
+    land: row.land ?? undefined,
+    place: row.gemeinde ?? undefined,
+    updated: row.geaendert?.toISOString().slice(0, 10),
+    license: row.lizenz ?? undefined,
+    keywords: row.schlagwoerter.filter((k) => k.length <= 40 && !EMPTY_KEYWORDS.test(k)).slice(0, 12),
+    links: links.map((f) => [f.format ?? '', f.url]),
+    files: files.length > links.length ? files.length : undefined,
+  };
+}
+
+// One line per dataset, in a fixed order, so that Git stores only what has changed.
+export const SEARCH_FILE = join(CATALOG, 'datensatzsuche.json');
+export function writeSearchList(rows, date, file = SEARCH_FILE) {
+  const list = rows.map(searchRow).filter(Boolean).sort((a, b) => (a.id < b.id ? -1 : 1));
+  // Half of the datasets do not vanish within a week. Then the portal has a problem, and the old list stays.
+  const before = readJson(file, { datasets: [] }).datasets.length;
+  if (list.length < before / 2) { console.warn(`Datensatzsuche: nur ${list.length} statt ${before} Datensätze, die alte Liste bleibt.`); return before; }
+  writeFileSync(file, `{"date":${JSON.stringify(date)},"datasets":[\n${list.map((r) => JSON.stringify(r)).join(',\n')}\n]}\n`);
+  return list.length;
+}
+export const loadSearchList = () => readJson(SEARCH_FILE, { datasets: [] });
+
 const TEXT = { type: 'BYTE_ARRAY', converted_type: 'UTF8', repetition_type: 'OPTIONAL' };
 const SCHEMA = {
   text: (name) => [{ name, ...TEXT }],
@@ -179,7 +234,7 @@ export const loadSnapshots = () => readJson(join(CATALOG, 'datensaetze.json'), [
 export const snapshotDue = (list, now = new Date()) => !list.length || now - Date.parse(list[0].date) >= MAX_AGE_DAYS * 86400000;
 
 // Writes the file and the list as it looks once the file is online.
-export function writeSnapshot(raws, gone, date, { out = OUT, known = loadSnapshots() } = {}) {
+export function writeSnapshot(raws, gone, date, { out = OUT, known = loadSnapshots(), search } = {}) {
   const { places } = readJson(join(CATALOG, 'orte.json'));
   const rows = raws.map(rowMaker(places, gone));
   const bytes = toParquet(rows, date);
@@ -192,5 +247,6 @@ export function writeSnapshot(raws, gone, date, { out = OUT, known = loadSnapsho
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, file), bytes);
   writeJson(join(out, 'datensaetze.json'), [snapshot, ...known.filter((s) => s.date !== date)]);
+  if (search) writeSearchList(rows, date, search);
   return snapshot;
 }

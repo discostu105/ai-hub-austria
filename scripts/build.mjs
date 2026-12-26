@@ -8,10 +8,11 @@ import { readFileSync } from 'node:fs';
 import { ROOT, CATALOG, loadEntries, catalogErrors, readJson, writeJson, slugify } from './lib.mjs';
 import { readChanges } from './changes.mjs';
 import { buildIndex } from '../mcp/search.mjs';
+import { buildDatasets } from '../mcp/datasets.mjs';
 import { LIVE_FOR } from '../mcp/live.mjs';
 import { placesCsv, PLACE_CREDIT } from '../mcp/orte.mjs';
 import { loadPlaceData, placeFinder } from './gemeinden.mjs';
-import { COLUMNS, loadSnapshots } from './datensaetze.mjs';
+import { COLUMNS, loadSearchList, loadSnapshots } from './datensaetze.mjs';
 import { loadFigures } from './kennzahlen.mjs';
 import { finder, placeData, placeOf, placeIndex, placePage, placeSlugs } from './ortsseiten.mjs';
 import { exampleIndex, examplePages } from './beispielseiten.mjs';
@@ -1348,6 +1349,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   writeFileSync(join(DIST, 'api', 'v1', 'resources.json'), JSON.stringify({ generated: new Date().toISOString(), count: index.length, fields: ['entry', 'kind', 'name', 'title', 'count'], resources: index }));
   // Words of all entries and resources, looked up by the MCP server and /api/v1/search.
   writeFileSync(join(DIST, 'api', 'v1', 'search-index.json'), JSON.stringify({ generated: new Date().toISOString(), index: buildIndex(items, index, PLACES) }));
+  // The same for the datasets of data.gv.at, plus one line per dataset with title, licence and links.
+  const single = buildDatasets(loadSearchList(), index, PLACES);
+  writeFileSync(join(DIST, 'api', 'v1', 'datensatzsuche.json'), JSON.stringify(single.index));
+  writeFileSync(join(DIST, 'api', 'v1', 'datensatzsuche.ndjson'), single.lines);
   cpSync(join(CATALOG, 'schema.json'), join(DIST, 'api', 'v1', 'schema.json'));
   const placeInfo = readJson(join(CATALOG, 'gemeinde-daten.json'));
   orte.site = SITE_URL;

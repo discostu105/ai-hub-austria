@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { CATALOG, USER_AGENT, readJson, writeJson, mapLimit } from './lib.mjs';
 import { looksMissing } from './check.mjs';
 import { clean, normalizePublisher } from './describe.mjs';
-import { FIELDS, filesOf, german, isPublicUrl, loadSnapshots, snapshotDue, writeSnapshot } from './datensaetze.mjs';
+import { FIELDS, SEARCH_FILE, filesOf, german, isPublicUrl, loadSnapshots, snapshotDue, writeSnapshot } from './datensaetze.mjs';
 
 export { isPublicUrl };
 
@@ -298,7 +298,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     // After a successful check there is always a new index, so that both fall on the same day and read the portal once.
     if (raws.length && (indexDue || result !== previous)) {
       try {
-        const index = writeSnapshot(raws, new Set((result?.gone ?? []).map((g) => g.host)), date);
+        const index = writeSnapshot(raws, new Set((result?.gone ?? []).map((g) => g.host)), date, { search: SEARCH_FILE });
         console.log(`Index ${index.file} mit ${index.rows} Datensätzen geschrieben, ${(index.bytes / 1e6).toFixed(1)} MB.`);
       } catch (err) {
         console.log(`Index nicht geschrieben, alter Stand bleibt: ${err.message}`);
