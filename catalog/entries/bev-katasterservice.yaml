@@ -15,6 +15,7 @@ api:
   evidence:
     kind: official
     url: https://www.bev.gv.at/Services/Geoinformationsdienste/Services/Katasterservice.html
+  docs_note: Eine Lizenz für die Kacheln nennt das BEV nicht. Den Kataster unter CC BY 4.0 gibt es zweimal im Jahr als BEV Stichtagsdaten.
 access:
   auth: none
 region: AT

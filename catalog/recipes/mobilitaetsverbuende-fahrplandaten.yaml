@@ -1,0 +1,18 @@
+calls:
+  - name: Liste aller Datensätze ohne Anmeldung
+    url: https://data.mobilitaetsverbuende.at/api/public/v1/data-sets?tagFilterModeInclusive=true
+    params: {}
+    returns:
+      "[].id": Nummer des Datensatzes
+      "[].nameDe": "Name, zum Beispiel Fahrplandaten Verkehrsverbund Tirol (GTFS)"
+      "[].license.nameDe": Lizenz
+      "[].activeVersions[].year": Fahrplanjahr
+      "[].activeVersions[].dataSetVersion.file.originalName": Dateiname mit Erstelldatum
+      "[].activeVersions[].dataSetVersion.file.size": Größe in Byte
+    expect: [0.id, 0.nameDe, 0.activeVersions.0.year]
+pitfalls:
+  - Die Liste ist offen, das Herunterladen verlangt ein kostenloses Konto.
+  - Ohne den Parameter tagFilterModeInclusive antwortet die Liste mit HTTP 400.
+  - Die Lizenz ist keine Creative-Commons-Lizenz. Vor einer Weitergabe die Nutzungsbedingungen lesen.
+  - "Eine Datei für ganz Österreich gibt es nicht: jeder Verkehrsverbund hat eine eigene, die Eisenbahn auch. Haltestellen und Liniennetz gibt es österreichweit."
+  - "Offen und ohne Konto gibt es den Fahrplan der ÖBB, der Wiener Linien und einiger Städte, siehe die eigenen Einträge."

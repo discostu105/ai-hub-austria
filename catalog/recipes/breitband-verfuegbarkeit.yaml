@@ -1,0 +1,22 @@
+calls:
+  - name: Aktuelle Dateien und ihre Adressen
+    url: https://www.data.gv.at/api/hub/search/datasets/588b9fdc-d2dd-4628-b186-f7b974065d40
+    params: {}
+    returns:
+      result.distributions[].title.de: "Inhalt mit Quartal, zum Beispiel Festnetz-Verfügbarkeit Q2/2026 (CSV)"
+      result.distributions[].access_url[0]: Adresse der Datei
+      result.distributions[].license.resource: Lizenz
+    expect: [result.distributions.0.access_url.0, result.distributions.0.title.de]
+  - name: Ebenen des Kartendienstes
+    url: https://breitbandatlas.gv.at/resources/gwc/service/wmts?request=GetCapabilities
+    params: {}
+    returns:
+      Layer: Ebenen der Karte als XML
+    expect_text: <Capabilities
+pitfalls:
+  - Die Dateinamen enthalten Quartal und Erstelldatum und ändern sich mit jeder Ausgabe. Die Adresse deshalb jedes Mal aus dem Datensatz auf data.gv.at lesen.
+  - "Festnetz ist handlich (7,5 MB ZIP, 124 MB CSV). Mobilfunk ist entpackt über 5 GB groß, dort die Parquet-Datei nehmen."
+  - "Jede Zeile ist eine Rasterzelle, ein Anbieter und eine Technik. Eine Zelle kommt also mehrfach vor, für die beste Verfügbarkeit das Maximum je Zelle bilden."
+  - "Die Zelle steht als 100mN28169E46762: Nord- und Ostwert der Zelle in EPSG:3035, geteilt durch 100. Gemeinde oder Koordinaten in Grad enthält die Datei nicht."
+  - download und upload sind Mbit/s.
+  - Die Lizenz ist CC BY 3.0 AT und nicht 4.0 wie bei den meisten Daten des Bundes.

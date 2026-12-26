@@ -1,0 +1,39 @@
+id: wiener-linien-gtfs
+name: Wiener Linien Fahrplan (GTFS)
+type: data-service
+summary: Fahrplan der Wiener Linien und der Badner Bahn als GTFS, mit Haltestellen, Linien, Strecken und Abfahrtszeiten. Als ZIP oder als einzelne Tabellen zum Herunterladen, ohne Anmeldung.
+provider:
+  name: Wiener Linien
+  level: gemeinde
+commercial: false
+urls:
+  home: https://www.data.gv.at/katalog/datasets/ab4a73b6-1c2d-42e1-b4d9-049e04889cf0
+  probe: https://www.wienerlinien.at/ogd_realtime/doku/ogd/gtfs/routes.txt
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - GTFS
+    - CSV
+region: Wien
+tags:
+  - öffi
+  - fahrplan
+  - mobilität
+  - verkehr
+keywords:
+  - gtfs
+  - timetable
+  - haltestellen
+  - stops
+  - u-bahn
+  - straßenbahn
+  - bus
+  - public transport
+  - vienna
+  - liniennetz
+  - badner bahn
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-26

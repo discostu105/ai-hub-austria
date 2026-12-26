@@ -1,0 +1,12 @@
+calls:
+  - name: Seite mit dem aktuellen GTFS-Fahrplan
+    url: https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~
+    params: {}
+    returns:
+      data-download: Adresse der ZIP-Datei im HTML der Seite
+    expect_text: https://static.web.oebb.at/open-data/soll-fahrplan-gtfs/
+pitfalls:
+  - "Die Datei heißt nach dem Fahrplanjahr, zuletzt https://static.web.oebb.at/open-data/soll-fahrplan-gtfs/GTFS_Fahrplan_2027.zip (170 MB). Beim Fahrplanwechsel im Dezember ändert sich der Name, die aktuelle Adresse steht auf der Seite des Datensatzes im Attribut data-download."
+  - Enthalten sind Züge der ÖBB, der CAT und der Montafonerbahn. Westbahn, Regionalbusse und Stadtverkehr fehlen.
+  - "shapes.txt ist entpackt 660 MB groß, die übrigen Tabellen sind klein. Einzelne Tabellen lassen sich mit Range-Anfragen aus dem ZIP lesen."
+  - Es ist der geplante Fahrplan. Verspätungen enthält er nicht.

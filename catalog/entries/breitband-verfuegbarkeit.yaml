@@ -1,13 +1,14 @@
 id: breitband-verfuegbarkeit
 name: "Breitbandatlas: Verfügbarkeitsdaten"
 type: data-service
-summary: Verfügbare Internetgeschwindigkeit in ganz Österreich, für Festnetz und Mobilfunk, als Karte und zum Herunterladen.
+summary: Verfügbare Internetgeschwindigkeit in ganz Österreich je Rasterzelle von 100 m, Anbieter und Technik, für Festnetz und Mobilfunk. Dazu der geförderte Ausbau, alles vierteljährlich neu zum Herunterladen und als Karte.
 provider:
   name: Breitbandbüro des Bundes
   level: bund
 commercial: false
 urls:
   home: https://breitbandatlas.gv.at/
+  docs: https://www.data.gv.at/katalog/datasets/588b9fdc-d2dd-4628-b186-f7b974065d40
 access:
   auth: none
   license: CC BY 3.0 AT
@@ -30,6 +31,10 @@ keywords:
   - broadband
   - coverage
   - fiber
+  - download
+  - anbieter
+  - netzausbau
+  - förderung
 provenance:
   source: seed
   generated: llm

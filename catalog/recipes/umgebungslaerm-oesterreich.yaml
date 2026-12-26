@@ -1,0 +1,20 @@
+calls:
+  - name: Lärmzonen in einem Ausschnitt
+    url: https://gis.lfrz.gv.at/api/geodata/i000804/ogc/features/v1/collections/i000804:laerm_2022_{quelle}_{zeitraum}/items?f=application/json&limit={anzahl}&bbox={ausschnitt}
+    params:
+      quelle: { hint: Lärmquelle., values: [strasse, schiene, flug, industrie], example: strasse }
+      zeitraum: { hint: "lden ist der Mittelwert über den ganzen Tag, Abend und Nacht zählen stärker. lnight ist die Nacht.", values: [lden, lnight], example: lden }
+      anzahl: { hint: Höchstzahl der Flächen., example: 2 }
+      ausschnitt: { hint: "West,Süd,Ost,Nord in Grad.", example: "14.28,48.30,14.29,48.31" }
+    returns:
+      features[].properties.category: "Lärmstufe, Lden5559 heißt 55 bis 59 Dezibel"
+      features[].properties.source: Lärmquelle
+      features[].geometry: Fläche
+      numberMatched: Zahl aller Treffer
+    expect: [features.0.properties.category, features.0.geometry, numberMatched]
+pitfalls:
+  - "In einer Stadt sind es viele kleine Flächen, ein Quadratkilometer in Linz hat rund 500. Mit limit und der Adresse aus links mit rel: next blättern."
+  - "Für ganz Österreich die Datei nehmen: https://inspire.lfrz.gv.at/000804/ds/MajorRoads-StrategicNoiseMaps-multipoly.gpkg (Straße 2022, 2,2 GB)."
+  - "Zum Zeichnen einer Karte ist der WMS einfacher: https://inspire.lfrz.gv.at/000804/wms"
+  - "Die Ebenen laerm_2025 enthalten nur die Quellen, die nach EU-Recht kartiert werden müssen: Ballungsräume, Hauptverkehrsstraßen, Haupteisenbahnen und Großflughäfen. Für ganz Österreich 2022 nehmen."
+  - Der Lärm ist berechnet, nicht gemessen.

@@ -1,11 +1,29 @@
 {
-  "fetched": "2026-12-21T19:27:53.598Z",
+  "fetched": "2026-12-26T21:09:07.356Z",
   "sources": [
     {
       "kind": "wms",
       "url": "https://gis.lfrz.gv.at/api/geodata/i000501/wms?service=WMS&request=GetCapabilities",
       "ok": true,
       "count": 7
+    },
+    {
+      "kind": "wms",
+      "url": "https://inspire.lfrz.gv.at/000901/wms?version=1.3.0&request=GetCapabilities&service=WMS",
+      "ok": true,
+      "count": 7
+    },
+    {
+      "kind": "wms",
+      "url": "https://inspire.lfrz.gv.at/000604/wms?version=1.3.0&request=GetCapabilities&service=WMS",
+      "ok": true,
+      "count": 9
+    },
+    {
+      "kind": "wms",
+      "url": "https://inspire.lfrz.gv.at/000606/wms?version=1.3.0&request=GetCapabilities&service=WMS",
+      "ok": true,
+      "count": 1
     }
   ],
   "resources": [
@@ -50,6 +68,102 @@
       "name": "i000501:pegel_aktuell",
       "title": "Pegel Aktuell",
       "description": "Online übertragene Daten sind von großer Bedeutung für die Abflussvorhersage und die Hochwasserwarnung. Die Daten geben einen österreichweiten Überblick der aktuellen Situation an unseren Oberflächengewässern und führen weiter zu den hydrographischen Landesdiensten."
+    },
+    {
+      "kind": "layer",
+      "name": "INSPIRE_WLV_Ereignisse",
+      "title": "INSPIRE WLV Ereignisse"
+    },
+    {
+      "kind": "layer",
+      "name": "INSPIRE_WLV_GZP",
+      "title": "INSPIRE WLV Gefahrenzonenplan"
+    },
+    {
+      "kind": "layer",
+      "name": "WLV_GZP",
+      "title": "WLV Gefahrenzonenplan"
+    },
+    {
+      "kind": "layer",
+      "name": "INSPIRE_WLV_EZG_LA",
+      "title": "INSPIRE WLV Einzugsgebiet Lawine",
+      "description": "INSPIRE WLV Einzugsgebiet Lawine"
+    },
+    {
+      "kind": "layer",
+      "name": "INSPIRE_WLV_EZG_WB",
+      "title": "INSPIRE WLV Einzugsgebiet Wildbach"
+    },
+    {
+      "kind": "layer",
+      "name": "WLV_EZG_LA",
+      "title": "WLV Einzugsgebiet Lawine"
+    },
+    {
+      "kind": "layer",
+      "name": "WLV_EZG_WB",
+      "title": "WLV Einzugsgebiet Wildbach"
+    },
+    {
+      "kind": "layer",
+      "name": "Agricultural Soil Map of Austria - Dominant parent material (PAR-MAT-DOM)",
+      "title": "Agricultural Soil Map of Austria - Dominant parent material (PAR-MAT-DOM)",
+      "description": "Code for dominant parent material of the Soil Typological Unit (STU)."
+    },
+    {
+      "kind": "layer",
+      "name": "Agricultural Soil Map of Austria - Full Soil Code from the World Reference Base (WRB Full)",
+      "title": "Agricultural Soil Map of Austria - Full Soil Code from the World Reference Base (WRB Full)",
+      "description": "The Full Soil Code of the STU from the World Reference Base (WRB) for Soil Resources."
+    },
+    {
+      "kind": "layer",
+      "name": "Agricultural Soil Map of Austria - Soil Reference Group Code from the World Reference Base (WRB Lev1)",
+      "title": "Agricultural Soil Map of Austria - Soil Reference Group Code from the World Reference Base (WRB Lev1)",
+      "description": "The Soil Reference Group Code of the STU from the World Reference Base (WRB) for Soil Resources."
+    },
+    {
+      "kind": "layer",
+      "name": "Agricultural Soil Map of Austria - Soil characteristic Humus Form",
+      "title": "Agricultural Soil Map of Austria - Soil characteristic Humus Form",
+      "description": "Bodeneigenschaft Humusform"
+    },
+    {
+      "kind": "layer",
+      "name": "Agricultural Soil Map of Austria - Soil characteristic Soil Depth",
+      "title": "Agricultural Soil Map of Austria - Soil characteristic Soil Depth",
+      "description": "Bodeneigenschaft Gruendigkeit"
+    },
+    {
+      "kind": "layer",
+      "name": "Agricultural Soil Map of Austria - Soil characteristic Water Conditions",
+      "title": "Agricultural Soil Map of Austria - Soil characteristic Water Conditions",
+      "description": "Bodeneigenschaft Wasserverhaeltnisse"
+    },
+    {
+      "kind": "layer",
+      "name": "Agricultural Soil Map of Austria - Soil characteristic Water Permeability",
+      "title": "Agricultural Soil Map of Austria - Soil characteristic Water Permeability",
+      "description": "Bodeneigenschaft Durchlaessigkeit"
+    },
+    {
+      "kind": "layer",
+      "name": "Agricultural Soil Map of Austria - Textural Class (FAO)",
+      "title": "Agricultural Soil Map of Austria - Textural Class (FAO)",
+      "description": "FAO Soil Texture Classes of the upper horizon."
+    },
+    {
+      "kind": "layer",
+      "name": "Agricultural Soil Map of Austria - Textural Class (JRC)",
+      "title": "Agricultural Soil Map of Austria - Textural Class (JRC)",
+      "description": "Code for the Secondary Sub-surface Textural class of the Soil Typological Unit (STU). [JRC, TEXT-SUB-SEC]"
+    },
+    {
+      "kind": "layer",
+      "name": "Oesterreichischer Waldentwicklungsplan - Waldfunktionsflaechen - OGD",
+      "title": "Oesterreichischer Waldentwicklungsplan - Waldfunktionsflaechen - OGD",
+      "description": "Flaches Datenschema"
     }
   ]
 }

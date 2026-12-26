@@ -1,0 +1,15 @@
+calls:
+  - name: Ausgaben und ihre Adressen
+    url: https://www.data.gv.at/api/hub/search/datasets/{datensatz}
+    params:
+      datensatz: { hint: "84372374-996a-4d7c-a7ee-9b063d9a7282 für HQ30, b9c3445e-0162-4ce0-8c16-43e4ae81851c für HQ100, d954151c-bd28-4f7c-960a-3e1ee226fcf1 für HQ300.", values: [84372374-996a-4d7c-a7ee-9b063d9a7282, b9c3445e-0162-4ce0-8c16-43e4ae81851c, d954151c-bd28-4f7c-960a-3e1ee226fcf1], example: b9c3445e-0162-4ce0-8c16-43e4ae81851c }
+    returns:
+      result.distributions[].title.de: Name mit Jahr der Ausgabe
+      result.distributions[].access_url[0]: "Adresse der Seite, mit /download am Ende kommt die Datei"
+    expect: [result.distributions.0.access_url.0, result.distributions.0.title.de]
+pitfalls:
+  - "An die Adressen aus dem Datensatz /download anhängen, sonst kommt eine HTML-Seite. HQ100 von 2026 ist https://docs.umweltbundesamt.at/s/ZdGiSED8GGiqz73/download (871 MB ZIP mit einem GeoPackage)."
+  - Die Ausgaben sind auf data.gv.at nicht nach Jahr geordnet. Das Jahr steht im Titel.
+  - "Enthalten sind nur Gebiete mit erhöhtem Hochwasserrisiko nach EU-Recht. Keine Fläche heißt also nicht: keine Gefahr."
+  - "Wildbäche und Lawinen fehlen hier, sie stehen als Gefahrenzonen in den INSPIRE-Geodiensten des Landwirtschaftsministeriums."
+  - Eine Abfrage nach Ausschnitt gibt es nicht. Einzelne Länder bieten ihre Überflutungsflächen aber als Geodienst an.

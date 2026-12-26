@@ -1,16 +1,17 @@
 id: oebb-open-data
 name: ÖBB Open Data
 type: data-service
-summary: Offene Daten der ÖBB, darunter Fahrpläne als GTFS und NeTEx, das Streckennetz als GeoJSON und die Liste der Bahnhöfe. Grundlage für Fahrplan- und Netzanwendungen.
+summary: Offene Daten der ÖBB, darunter der Fahrplan der Bahn als GTFS und NeTEx, das Streckennetz als GeoJSON und die Liste der Bahnhöfe. Grundlage für Fahrplan- und Netzanwendungen.
 provider:
   name: ÖBB
   level: bund
 commercial: false
 urls:
   home: https://data.oebb.at/
+  docs: https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~
 access:
   auth: none
-  license: je Datensatz verschieden
+  license: "GTFS: CC BY 4.0, sonst je Datensatz"
   formats:
     - GTFS
     - NeTEx

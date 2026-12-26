@@ -1,18 +1,24 @@
 id: mobilitaetsverbuende-fahrplandaten
 name: Mobilitätsverbünde Österreich Fahrplandaten
 type: data-service
-summary: Österreichweite Fahrplandaten des öffentlichen Verkehrs aller Verkehrsverbünde. Nach Registrierung als Datensätze für Routing und Analysen beziehbar.
+summary: Fahrplandaten aller Verkehrsverbünde Österreichs als GTFS, NeTEx und DINO, dazu Haltestellen und Liniennetz, laufend neu erzeugt. Die Liste ist offen, zum Herunterladen braucht man ein kostenloses Konto.
 provider:
   name: Mobilitätsverbünde Österreich
   level: land
 commercial: false
 urls:
   home: https://data.mobilitaetsverbuende.at/
+  docs: https://mobilitaetsverbuende.atlassian.net/wiki/spaces/DBP/pages/85524481/Nutzungsbedingungen
 access:
   auth: registration
   formats:
     - GTFS
     - NeTEx
+    - DINO
+    - Shapefile
+    - CSV
+    - JSON
+  license: Datenlizenz Mobilitätsverbünde Österreich
 region: AT
 tags:
   - öffi
@@ -25,6 +31,12 @@ keywords:
   - public transport
   - bus
   - train
+  - haltestellen
+  - liniennetz
+  - ganz österreich
+  - busfahrplan
+  - verkehrsverbund
+  - bus stops
 provenance:
   source: seed
   generated: llm

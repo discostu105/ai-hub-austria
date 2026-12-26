@@ -1,0 +1,27 @@
+calls:
+  - name: Verzeichnis aller Dateien
+    url: https://www.statistik.at/gs-inspire/www/inspire2/download/download-service.xml
+    params: {}
+    returns:
+      entry.title: "Inhalt, zum Beispiel Bevölkerung nach 100m ETRS-LAEA Raster für Österreich"
+      entry.summary: Beschreibung mit Stand und Quelle
+      entry.link: Feed des Datensatzes, darin steht die Adresse der ZIP-Datei
+    expect_text: Bevölkerung nach 100m
+  - name: Adresse einer Datei
+    url: https://www.statistik.at/gs-inspire/www/inspire2/download/feed_{kennung}.xml
+    params:
+      kennung:
+        hint: "Kennung aus dem Verzeichnis: 7767c33f… Raster 100 m, 7767c345… Raster 1 km, 7767c34f… Zählsprengel nach Alter und Geschlecht, 77681182… Beschäftigte je Zählsprengel."
+        values: [7767c33f-302c-11e3-beb4-0000c1ab0db6, 7767c345-302c-11e3-beb4-0000c1ab0db6, 7767c34f-302c-11e3-beb4-0000c1ab0db6, 77681182-302c-11e3-beb4-0000c1ab0db6]
+        example: 7767c33f-302c-11e3-beb4-0000c1ab0db6
+    returns:
+      entry.link: Adresse der ZIP-Datei mit Größe
+    expect_text: https://www.statistik.at/gs-inspire/www/inspire2/download/daten/
+pitfalls:
+  - "Das Raster von 100 m kommt als ZIP mit 4,6 MB, darin steckt eine GML-Datei von 320 MB. Sie enthält nur Zahl und Kennung der Zelle, keine Umrisse."
+  - "Die Kennung sagt, wo die Zelle liegt: AT_CRS3035RES100mN2599300E4671800 ist die Zelle mit der Südwestecke N 2599300, E 4671800 in EPSG:3035."
+  - Unbewohnte Zellen fehlen in der Datei.
+  - "In der Datei der Zählsprengel stehen je Sprengel die Gesamtzahl, die Aufteilung nach Alter und getrennt davon die nach Geschlecht. Wer alles summiert, zählt dreifach. Alter und Geschlecht kombiniert gibt es nicht."
+  - Die Grenzen der Zählsprengel liefert der Dienst Regionale Gliederungen der Statistik Austria.
+  - Der WMS zeichnet nur Karten. Werte an einem Punkt gibt er nicht her (LayerNotQueryable).
+  - "Eine offene Standardlizenz ist nicht angegeben. Das Impressum erlaubt die Weitergabe, auch kommerziell, mit der Quelle STATISTIK AUSTRIA und einem Hinweis auf Bearbeitungen."

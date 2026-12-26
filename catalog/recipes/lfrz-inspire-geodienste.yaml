@@ -1,4 +1,39 @@
 calls:
+  - name: Ebenen eines Dienstes
+    url: https://gis.lfrz.gv.at/api/geodata/{dienst}/ogc/features/v1/collections?f=application/json
+    params:
+      dienst:
+        hint: "i000101 Radon und wertvolle Ackerflächen, i000501 Pegel, Niederschlag und Grundwasser, i000502 benachteiligte Gebiete, i000505 Bannwald und Schutzwald, i000602 Waldbodeninventur, i000603 Wuchsgebiete, i000604 Bodenkarte, i000605 Waldkarte, i000804 Umgebungslärm, i000901 Wildbäche und Lawinen, i009501 INVEKOS."
+        values: [i000101, i000501, i000502, i000505, i000602, i000603, i000604, i000605, i000804, i000901, i009501]
+        example: i000901
+    returns:
+      collections[].id: Kennung der Ebene für die Adresse
+      collections[].title: Name
+    expect: [collections.0.id, collections.0.title]
+  - name: Aktuelle Wasserstände und Durchflüsse
+    url: https://gis.lfrz.gv.at/api/geodata/i000501/ogc/features/v1/collections/i000501:pegel_aktuell/items?f=application/json&limit={anzahl}
+    params:
+      anzahl: { hint: "Höchstzahl der Pegel, 1000 reicht für alle.", example: 3 }
+    returns:
+      features[].properties.messstelle: Name der Messstelle
+      features[].properties.gewaesser: Gewässer
+      features[].properties.wert: Messwert
+      features[].properties.einheit: Einheit, je Pegel verschieden
+      features[].properties.zeitpunkt: Zeitpunkt der Messung
+      features[].geometry: Ort in Grad
+    expect: [features.0.properties.messstelle, features.0.properties.zeitpunkt, features.0.geometry]
+  - name: Gefahrenzonen der Wildbachverbauung in einem Ausschnitt
+    url: https://gis.lfrz.gv.at/api/geodata/i000901/ogc/features/v1/collections/i000901:{ebene}/items?f=application/json&limit={anzahl}&bbox={ausschnitt}
+    params:
+      ebene: { hint: "wlv_gzp_sz_wb rote und gelbe Zonen für Wildbäche, wlv_gzp_sz_la für Lawinen, wlv_gzp_bhb braune Hinweisbereiche, wlv_gzp_vhb violette Hinweisbereiche, wlv_gzp_bvb blaue Vorbehaltsbereiche.", values: [wlv_gzp_sz_wb, wlv_gzp_sz_la, wlv_gzp_bhb, wlv_gzp_vhb, wlv_gzp_bvb], example: wlv_gzp_sz_wb }
+      anzahl: { hint: Höchstzahl der Flächen., example: 2 }
+      ausschnitt: { hint: "West,Süd,Ost,Nord in Grad.", example: "13.0,47.2,13.1,47.3" }
+    returns:
+      features[].properties.objektart: "Art der Zone, zum Beispiel Summenzone - Rote Zone Wildbach"
+      features[].properties.revisionsjahr: Jahr des Gefahrenzonenplans
+      features[].geometry: Fläche
+      numberMatched: Zahl aller Treffer
+    expect: [features.0.properties.objektart, features.0.geometry]
   - name: Wildbach- und Lawinenereignisse in einem Ausschnitt
     url: https://gis.lfrz.gv.at/api/geodata/i000901/ogc/features/v1/collections/i000901:wlv_ereignisse/items?f=application/json&limit={anzahl}&bbox={ausschnitt}
     params:
@@ -8,12 +43,10 @@ calls:
       features[].properties.locationstring: Einzugsgebiet und Gemeinde
       features[].geometry: Ort
     expect: [features.0.geometry, features.0.properties.locationstring]
-  - name: Liste der Ebenen
-    url: https://gis.lfrz.gv.at/api/geodata/i000901/ogc/features/v1/collections?f=application/json
-    params: {}
-    returns:
-      collections[].id: Kennung für die Adresse
-      collections[].title: Name
-    expect: [collections.0.id, collections.0.title]
 pitfalls:
-  - Die Liste der Ebenen ist rund 400 KB groß.
+  - "Eine Seite mit allen Diensten gibt es nicht: https://gis.lfrz.gv.at/api/geodata/ antwortet mit 404. Man muss die Nummer kennen."
+  - "Den Kartendienst gibt es für alle Nummern unter einer anderen Adresse, ohne i: https://inspire.lfrz.gv.at/000901/wms. Unter gis.lfrz.gv.at gibt es WMS und WFS nur für i000501."
+  - Der Waldentwicklungsplan (000606) kommt nur als WMS, die OGC API antwortet dort mit einem Fehler.
+  - Die Liste der Ebenen ist je Dienst 360 bis 750 KB groß. Wer die Kennung der Ebene kennt, fragt gleich deren Inhalte ab.
+  - "Gibt es mehr Treffer als limit, steht die Adresse der nächsten Seite in links mit rel: next."
+  - Die Gefahrenzonen gelten nur für Wildbäche und Lawinen. Überflutungsflächen der Flüsse sind ein eigener Datensatz.

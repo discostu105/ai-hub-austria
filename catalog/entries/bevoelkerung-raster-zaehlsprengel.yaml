@@ -1,0 +1,39 @@
+id: bevoelkerung-raster-zaehlsprengel
+name: Bevölkerung nach Rasterzellen und Zählsprengeln
+type: data-service
+summary: "Einwohner Österreichs kleinräumig: je Rasterzelle von 100 m, 1 km oder 10 km und je Zählsprengel, dort auch nach Alter und Geschlecht. Dazu Beschäftigte am Arbeitsort. Jedes Jahr neu als Datei zum Herunterladen."
+provider:
+  name: Statistik Austria
+  level: bund
+commercial: false
+urls:
+  home: https://www.statistik.at/gs-inspire/www/inspire2/download/download-service.xml
+  docs: https://www.statistik.at/services/tools/regionale-internationale-daten/regionale-daten-und-gliederungen/regionale-gliederungen
+access:
+  auth: none
+  license: Weitergabe mit Quellenangabe, siehe Impressum
+  formats:
+    - GML
+    - WMS
+region: AT
+tags:
+  - bevölkerung
+  - statistik
+  - geodaten
+keywords:
+  - einwohner
+  - bevölkerungsdichte
+  - bevölkerungsraster
+  - zählsprengel
+  - rasterzelle
+  - 100 m raster
+  - alter und geschlecht
+  - arbeitsplätze
+  - population grid
+  - population density
+  - census tracts
+  - kleinräumig
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-26

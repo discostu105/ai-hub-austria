@@ -12,7 +12,7 @@ urls:
 api:
   endpoint: https://www.statistik.at/gs-open/ATLAS_UNFALL_OPEN/wms
   test: https://www.statistik.at/gs-open/ATLAS_UNFALL_OPEN/wms?service=WMS&version=1.3.0&request=GetCapabilities
-  note: Kartendienst nach dem Standard WMS. GetCapabilities listet alle Ebenen, GetMap liefert fertige Kartenbilder. QGIS und andere GIS-Programme können die Adresse direkt einbinden.
+  note: Kartendienst nach dem Standard WMS. GetMap liefert fertige Kartenbilder, GetFeatureInfo die Unfälle rund um einen Punkt mit Monat, Gemeinde und Beteiligten. Ein Download aller Punkte ist abgeschaltet.
   evidence:
     kind: response
 access:
@@ -29,6 +29,9 @@ keywords:
   - road accidents
   - road safety
   - verkehrsunfälle
+  - radunfälle
+  - fußgänger
+  - unfallstellen
 describe:
   - kind: wms
     url: https://www.statistik.at/gs-open/ATLAS_UNFALL_OPEN/wms?service=WMS&version=1.3.0&request=GetCapabilities

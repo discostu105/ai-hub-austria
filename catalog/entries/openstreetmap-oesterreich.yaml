@@ -1,0 +1,51 @@
+id: openstreetmap-oesterreich
+name: OpenStreetMap-Daten für Österreich
+type: api
+summary: "Straßen, Wege, Gebäude, Geschäfte und viele weitere Orte in ganz Österreich, von Freiwilligen erfasst. Täglich neu als Datei für das ganze Land oder gezielt abfragbar nach Gemeinde. Die Lizenz verlangt Namensnennung und Weitergabe unter gleichen Bedingungen."
+provider:
+  name: OpenStreetMap-Mitwirkende
+  level: community
+commercial: false
+urls:
+  home: https://www.openstreetmap.org/copyright/de
+  docs: https://wiki.openstreetmap.org/wiki/DE:Overpass_API
+api:
+  endpoint: https://overpass-api.de/api/interpreter?data={abfrage}
+  test: https://overpass-api.de/api/status
+  note: "Die Overpass API beantwortet gezielte Abfragen in einer eigenen Sprache. Für das ganze Land lädt man die Datei der Geofabrik: https://download.geofabrik.de/europe/austria.html"
+  evidence:
+    kind: official
+    url: https://wiki.openstreetmap.org/wiki/DE:Overpass_API
+access:
+  auth: none
+  license: ODbL 1.0
+  formats:
+    - OSM PBF
+    - Shapefile
+    - GPKG
+    - JSON
+region: AT
+tags:
+  - karten
+  - geodaten
+  - verkehr
+  - open-source
+keywords:
+  - openstreetmap
+  - osm
+  - overpass
+  - geofabrik
+  - straßennetz
+  - gebäude
+  - points of interest
+  - poi
+  - road network
+  - radwege
+  - geschäfte
+  - trinkbrunnen
+  - toiletten
+  - lizenz odbl
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-26

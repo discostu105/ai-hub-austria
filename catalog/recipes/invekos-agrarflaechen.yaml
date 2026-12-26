@@ -1,0 +1,20 @@
+calls:
+  - name: Felder mit Feldfrucht in einem Ausschnitt
+    url: https://gis.lfrz.gv.at/api/geodata/i009501/ogc/features/v1/collections/i009501:invekos_schlaege_{ausgabe}_polygon/items?f=application/json&limit={anzahl}&bbox={ausschnitt}
+    params:
+      ausgabe: { hint: "Jahr und Ausgabe, zum Beispiel 2026_1. Seit 2022 gibt es zwei Ausgaben im Jahr, 1 und 2.", example: 2026_1 }
+      anzahl: { hint: Höchstzahl der Felder., example: 2 }
+      ausschnitt: { hint: "West,Süd,Ost,Nord in Grad.", example: "16.6,48.3,16.62,48.32" }
+    returns:
+      features[].properties.snar_bezeichnung: Feldfrucht oder Nutzung
+      features[].properties.sl_flaeche_brutto_ha: Fläche in Hektar
+      features[].properties.fs_kennung: Kennung des Feldstücks
+      features[].geometry: Umriss in Grad
+      numberMatched: Zahl aller Treffer
+    expect: [features.0.properties.snar_bezeichnung, features.0.properties.sl_flaeche_brutto_ha, features.0.geometry]
+pitfalls:
+  - Der erste Aufruf eines Ausschnitts dauert oft 8 bis 15 Sekunden. Eine Zeitgrenze von 30 Sekunden einplanen.
+  - "Für ganz Österreich die Datei nehmen: https://inspire.lfrz.gv.at/009501/ds/inspire_schlaege_2026-1_polygon.gpkg.zip (1,3 GB). Statt polygon gibt es auch point mit einem Punkt je Feld."
+  - "Weitere Ebenen: invekos_feldstuecke_2026_1 (zusammenhängende Flächen mit Nutzungsart), invekos_hofstellen_2026_1 (nur Punkte) und invekos_referenzen_2026_1_polygon."
+  - Der Name des Betriebs steht in keiner Ebene.
+  - "Enthalten ist, was für Förderungen beantragt wurde. Flächen ohne Antrag fehlen."

@@ -1,0 +1,49 @@
+id: invekos-agrarflaechen
+name: "INVEKOS: Felder und Feldfrüchte"
+type: api
+summary: "Alle Felder Österreichs mit Fläche und Feldfrucht aus den Förderanträgen der Landwirtschaft, dazu Feldstücke, Hofstellen und Referenzflächen. Für jedes Jahr seit 2015, als Abfrage nach Ausschnitt und als Datei für das ganze Land."
+provider:
+  name: Agrarmarkt Austria (AMA)
+  level: bund
+commercial: false
+urls:
+  home: https://www.data.gv.at/katalog/datasets/ec67236b-f5cd-4017-adc1-76918f2a4f9d
+  probe: https://gis.lfrz.gv.at/api/geodata/i009501/ogc/features/v1/collections/i009501:invekos_feldstuecke_2026_1/items?f=application/json&limit=1
+api:
+  endpoint: https://gis.lfrz.gv.at/api/geodata/i009501/ogc/features/v1/collections/{ebene}/items?f=application/json&limit={anzahl}&bbox={ausschnitt}
+  docs_note: Folgt dem Standard OGC API Features. Beschrieben sind die Daten nur in den Einträgen auf data.gv.at.
+  note: "Geodienst nach dem Standard OGC API Features. Die Ebene nennt Inhalt, Jahr und Ausgabe, zum Beispiel i009501:invekos_schlaege_2026_1_polygon."
+  evidence:
+    kind: open-data
+    url: https://www.data.gv.at/katalog/datasets/ec67236b-f5cd-4017-adc1-76918f2a4f9d
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - OGC API Features
+    - WMS
+    - GPKG
+    - GML
+region: AT
+tags:
+  - landwirtschaft
+  - geodaten
+  - agrar
+keywords:
+  - invekos
+  - schläge
+  - feldstücke
+  - ackerflächen
+  - felder
+  - hofstellen
+  - anbau
+  - kulturen
+  - bauernhöfe
+  - agricultural parcels
+  - crops
+  - farmland
+  - fields
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-26

@@ -1,0 +1,39 @@
+id: ueberflutungsflaechen-hochwasser
+name: Überflutungsflächen bei Hochwasser (HQ30, HQ100, HQ300)
+type: data-service
+summary: Flächen, die ein Fluss bei einem Hochwasser überflutet, wie es im Mittel alle 30, 100 oder 300 Jahre vorkommt. Berechnet für die Risikogebiete nach EU-Recht, als GeoPackage zum Herunterladen, Ausgaben 2013, 2019 und 2026.
+provider:
+  name: BMLUK / Umweltbundesamt
+  level: bund
+commercial: false
+urls:
+  home: https://www.data.gv.at/katalog/datasets/b9c3445e-0162-4ce0-8c16-43e4ae81851c
+  docs: https://www.bmluk.gv.at/themen/wasser/wisa/hochwasserrisiko.html
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - GPKG
+region: AT
+tags:
+  - hochwasser
+  - wasser
+  - naturgefahren
+  - geodaten
+keywords:
+  - überflutung
+  - überschwemmung
+  - hochwasserzonen
+  - hochwassergefahr
+  - hq100
+  - hq30
+  - hq300
+  - hora
+  - flood zones
+  - flood risk
+  - flood map
+  - jahrhunderthochwasser
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-26

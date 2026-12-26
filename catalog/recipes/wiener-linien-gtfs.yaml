@@ -1,0 +1,14 @@
+calls:
+  - name: Eine Tabelle des Fahrplans
+    url: https://www.wienerlinien.at/ogd_realtime/doku/ogd/gtfs/{tabelle}.txt
+    params:
+      tabelle: { hint: "stops Haltestellen, routes Linien, calendar und calendar_dates Verkehrstage, agency Betreiber, trips Fahrten. stop_times und shapes sind sehr groß.", values: [stops, routes, calendar, calendar_dates, agency, trips, stop_times, shapes], example: routes }
+    returns:
+      Zeilen: "CSV mit Komma, die Spalten stehen in der ersten Zeile"
+    expect_text: route_short_name
+pitfalls:
+  - "Der ganze Fahrplan liegt unter https://www.wienerlinien.at/ogd_realtime/doku/ogd/gtfs/gtfs.zip (45 MB). Der Server ignoriert Range-Anfragen, man bekommt immer die ganze Datei."
+  - "data.gv.at nennt die Adressen mit http und das ZIP als TXT. Mit https funktionieren sie auch."
+  - "Manche Tabellen beginnen mit einem unsichtbaren Zeichen (BOM). In Python mit utf-8-sig lesen, sonst heißt die erste Spalte falsch."
+  - "Schnellbahn, Regionalzüge und Regionalbusse fehlen."
+  - "Für Abfahrten in Echtzeit gibt es die eigene Schnittstelle Wiener Linien Echtzeitdaten."

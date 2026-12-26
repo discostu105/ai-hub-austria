@@ -1,0 +1,27 @@
+calls:
+  - name: Unfälle rund um einen Punkt
+    url: https://www.statistik.at/gs-open/ATLAS_UNFALL_OPEN/wms?service=WMS&version=1.1.1&request=GetFeatureInfo&layers=ATLAS_UNFALL_OPEN:unfall_koord_{jahr}&query_layers=ATLAS_UNFALL_OPEN:unfall_koord_{jahr}&srs=EPSG:4326&bbox={ausschnitt}&width=60&height=60&x=30&y=30&buffer=10&feature_count={anzahl}&info_format=application/json&format=image/png&styles=
+    params:
+      jahr: { hint: "Jahr ab 2013.", example: 2024 }
+      ausschnitt: { hint: "West,Süd,Ost,Nord in Grad. Gesucht wird rund um die Mitte, im mittleren Drittel.", example: "14.27,48.30,14.30,48.32" }
+      anzahl: { hint: Höchstzahl der Unfälle., example: 5 }
+    returns:
+      features[].geometry.coordinates: Ort des Unfalls
+      features[].properties.monat: Monat
+      features[].properties.b_verkart_fahrrad: "1, wenn ein Fahrrad beteiligt war, sonst leer. Ebenso fussgaenger, motorrad, pkw und rest"
+      features[].properties.u_gemname: Gemeinde
+    expect: [features.0.geometry.coordinates, features.0.properties.jahr]
+  - name: Kartenbild der Unfälle eines Jahres
+    url: https://www.statistik.at/gs-open/ATLAS_UNFALL_OPEN/wms?service=WMS&version=1.3.0&request=GetMap&layers=ATLAS_UNFALL_OPEN:unfall_koord_{jahr}&crs=EPSG:4326&bbox={ausschnitt}&width=600&height=400&format=image/png&transparent=true&styles=
+    params:
+      jahr: { hint: "Jahr ab 2013.", example: 2024 }
+      ausschnitt: { hint: "Süd,West,Nord,Ost in Grad, die Breite steht hier vorne.", example: "48.30,14.27,48.32,14.30" }
+    returns:
+      Bild: Karte als PNG
+    expect_type: image/png
+pitfalls:
+  - "Alle Punkte auf einmal gibt es nicht: der WFS antwortet mit Service WFS is disabled, und einen Download haben wir nicht gefunden."
+  - buffer ist auf 10 Bildpunkte begrenzt. Für einen größeren Umkreis den Ausschnitt vergrößern statt des Puffers.
+  - "Der Dienst selbst nennt keine Lizenz, auch der Datensatz auf data.gv.at nicht. Das Impressum von Statistik Austria erlaubt die Weitergabe, auch kommerziell, mit der Quelle STATISTIK AUSTRIA und einem Hinweis auf Bearbeitungen."
+  - Enthalten sind nur Unfälle mit Personenschaden.
+  - Linz hat seine Verkehrsunfälle als eigenen offenen Datensatz, Oberösterreich und Salzburg ihre Unfallhäufungsstellen. Man findet sie mit der Suche über data.gv.at.

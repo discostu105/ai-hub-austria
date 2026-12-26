@@ -1,0 +1,39 @@
+id: bev-hoehenmodell
+name: Höhenmodell für ganz Österreich (BEV)
+type: data-service
+summary: Gelände- und Oberflächenmodell aus Laserscans mit einer Auflösung von 1 m für ganz Österreich. Als Kacheln von 50 mal 50 km im Format GeoTIFF, aus denen sich auch kleine Ausschnitte direkt lesen lassen.
+provider:
+  name: Bundesamt für Eich- und Vermessungswesen
+  level: bund
+commercial: false
+urls:
+  home: https://www.bev.gv.at/Services/Produkte/Digitales-Gelaendehoehenmodell/ALS-Hoehenraster.html
+  docs: https://www.bev.gv.at/Services/Produkte/Digitales-Oberflaechenmodell/ALS-Oberflaechenmodell.html
+access:
+  auth: none
+  license: CC BY 4.0
+  formats:
+    - GeoTIFF
+region: AT
+tags:
+  - höhenmodell
+  - gelände
+  - geodaten
+keywords:
+  - digitales geländemodell
+  - oberflächenmodell
+  - dgm
+  - dtm
+  - dsm
+  - lidar
+  - laserscan
+  - seehöhe
+  - gebäudehöhen
+  - elevation model
+  - elevation
+  - terrain
+  - relief
+provenance:
+  source: seed
+  generated: llm
+  added: 2026-12-26

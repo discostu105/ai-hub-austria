@@ -1,7 +1,7 @@
 id: statistik-austria-regionale-gliederungen
 name: Regionale Gliederungen (Statistik Austria)
 type: api
-summary: Verwaltungs- und Statistikgrenzen wie Gemeinden, Bezirke und Rasterzellen als Karten- und Geodatendienst. Die Grundlage, um Statistiken auf Karten darzustellen.
+summary: Verwaltungs- und Statistikgrenzen wie Gemeinden, Bezirke, Zählsprengel und Rasterzellen als Karten- und Geodatendienst, für jedes Jahr einzeln. Die Grundlage, um Statistiken auf Karten darzustellen.
 provider:
   name: Statistik Austria
   level: bund
@@ -33,6 +33,9 @@ keywords:
   - geojson
   - gemeindegrenzen
   - bezirksgrenzen
+  - zählsprengel
+  - census tracts
+  - raster
 describe:
   - kind: wfs
     url: https://www.statistik.at/gs-open/GEODATA/ows?service=WFS&version=2.0.0&request=GetCapabilities

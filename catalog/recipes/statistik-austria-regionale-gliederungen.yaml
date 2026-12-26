@@ -17,6 +17,16 @@ calls:
     returns:
       features[].properties.g_id: Gemeindekennziffer
     expect: [features.0.properties.g_id]
+  - name: Zählsprengel an einem Punkt
+    url: https://www.statistik.at/gs-open/GEODATA/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=GEODATA:STATISTIK_AUSTRIA_ZSP_{stand}&outputFormat=application/json&srsName=EPSG:4326&cql_filter={bedingung}
+    params:
+      stand: { hint: "Gebietsstand, 1. Jänner eines Jahres ab 20110101.", example: 20260101 }
+      bedingung: { hint: "Punkt mit Länge vor Breite.", example: "INTERSECTS(geom,SRID=4326;POINT(15.44 47.07))" }
+    returns:
+      features[].properties.g_id: "Nummer des Zählsprengels, die ersten fünf Stellen sind die Gemeindekennziffer"
+      features[].geometry: Grenze des Zählsprengels
+    expect: [features.0.properties.g_id, features.0.geometry]
 pitfalls:
   - Die Grenze kommt immer mit, bei Graz sind das rund 80 KB.
   - Steht im Punkt die Breite vorne, kommt eine leere Liste statt eines Fehlers.
+  - Einwohnerzahlen je Zählsprengel stehen nicht in diesem Dienst, sondern im Eintrag Bevölkerung nach Rasterzellen und Zählsprengeln.

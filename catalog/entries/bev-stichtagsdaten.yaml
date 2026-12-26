@@ -14,6 +14,7 @@ access:
   license: CC BY 4.0
   formats:
     - GPKG
+    - Shapefile
     - DXF
     - CSV
 region: AT
@@ -25,10 +26,15 @@ tags:
 keywords:
   - address register
   - adressregister
+  - adressen
   - cadastre
   - land parcels
+  - grundstücksgrenzen
+  - grundstücksverzeichnis
   - administrative boundaries
-  - elevation
+  - gemeindegrenzen
+  - geocoding
+  - zählsprengel
   - download
 provenance:
   source: seed

@@ -1,0 +1,14 @@
+calls:
+  - name: Datei einer Kachel mit Nutzungsbedingungen
+    url: https://data.bev.gv.at/geonetwork/srv/atom/describe/dataset?spatial_dataset_identifier_code=https://doi.org/10.48677/{kennung}&language=de
+    params:
+      kennung: { hint: "Letzter Teil der DOI der Kachel. Alle Kacheln nennt https://data.bev.gv.at/geonetwork/srv/atom/describe/service?uuid=208cff7a-c8aa-42fe-bf4f-2b8156e37528 (2 MB, rund 12 Sekunden).", example: 0d6b2b8e-2bf1-4893-a2f5-af64d6f989c2 }
+    returns:
+      entry.link: Adresse der Datei
+    expect_text: https://data.bev.gv.at/download/ALS/
+pitfalls:
+  - "Die Adressen folgen einem Muster, die Abfrage braucht man meist nicht: https://data.bev.gv.at/download/ALS/DTM/20250915/ALS_DTM_CRS3035RES50000mN2850000E4800000.tif. N und E sind die Südwestecke der Kachel in EPSG:3035, beide durch 50000 teilbar. DTM ist das Gelände, DSM die Oberfläche mit Gebäuden und Bäumen."
+  - "Eine Kachel hat rund 2 GB. Der Server erlaubt Range-Anfragen und die Dateien sind dafür gebaut (Cloud Optimized GeoTIFF): GDAL, QGIS und rasterio lesen über /vsicurl/ nur den nötigen Ausschnitt."
+  - data.gv.at verlinkt noch die Stichtage 2019 bis 2022, der neueste ist der 15. September 2025.
+  - "Die Genauigkeit der Höhe gibt das BEV mit ± 0,5 m an, im Hochgebirge auch schlechter. Fehlende Werte sind -9999."
+  - "Gebäudehöhen ergeben sich als Differenz aus Oberfläche und Gelände. Manche Länder und Städte haben fertige Gebäudemodelle."

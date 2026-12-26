@@ -1,0 +1,27 @@
+calls:
+  - name: Orte einer Art in einer Gemeinde
+    url: https://overpass-api.de/api/interpreter?data=[out:json][timeout:25];area["ref:at:gkz"="{gkz}"]->.a;nwr["{merkmal}"="{wert}"](area.a);out center {anzahl};
+    params:
+      gkz: { hint: "Gemeindekennziffer, zum Beispiel aus resolve_place.", example: "40101" }
+      merkmal: { hint: "Merkmal, zum Beispiel amenity, shop oder tourism.", example: amenity }
+      wert: { hint: "Wert des Merkmals, zum Beispiel drinking_water, toilets oder pharmacy.", example: drinking_water }
+      anzahl: { hint: Höchstzahl der Orte., example: 5 }
+    returns:
+      elements[].lat: "Breite, bei Flächen und Linien stattdessen center.lat"
+      elements[].lon: "Länge, bei Flächen und Linien stattdessen center.lon"
+      elements[].tags: Eigenschaften, zum Beispiel name und opening_hours
+      osm3s.timestamp_osm_base: Stand der Daten
+    expect: [elements.0.id, elements.0.tags, osm3s.timestamp_osm_base]
+  - name: Stand der täglichen Datei für ganz Österreich
+    url: https://download.geofabrik.de/europe/austria/updates/state.txt
+    params: {}
+    returns:
+      timestamp: Zeitpunkt der letzten enthaltenen Änderung
+    expect_text: timestamp=
+pitfalls:
+  - "Namensnennung ist Pflicht: © OpenStreetMap-Mitwirkende mit einem Link auf https://www.openstreetmap.org/copyright, bei Karten gut sichtbar auf der Karte."
+  - "Die ODbL gilt für die Datenbank: wer OSM-Daten mit anderen Daten zu einer neuen Datenbank verbindet und sie veröffentlicht, muss diese unter derselben Lizenz anbieten. Eine fertige Karte oder ein Bild darf eine andere Lizenz haben."
+  - "Deshalb OSM-Daten getrennt von amtlichen Daten halten, wenn das Ergebnis unter CC BY erscheinen soll. Leitlinien dazu: https://osmfoundation.org/wiki/Licence/Community_Guidelines"
+  - "Der Server der Overpass API ist ein Gemeinschaftsprojekt und begrenzt große Abfragen. Für ganz Österreich die Datei nehmen: https://download.geofabrik.de/europe/austria/austria-latest.osm.pbf. Shapefile und GeoPackage stehen auf https://download.geofabrik.de/europe/austria.html."
+  - Die Kacheln von openstreetmap.org sind nicht für Apps mit vielen Aufrufen gedacht. Für Österreich gibt es als offene Grundkarte basemap.at.
+  - "Vollständigkeit schwankt je Gegend und Thema. Eine fehlende Eintragung heißt nicht, dass es den Ort nicht gibt."

@@ -1,7 +1,7 @@
 id: lfrz-inspire-geodienste
-name: INSPIRE-Geodienste des Landwirtschaftsministeriums
+name: INSPIRE-Geodienste des Landwirtschaftsministeriums (LFRZ)
 type: api
-summary: Geodaten des Landwirtschaftsministeriums, darunter Hydrographie sowie Wildbach- und Lawinenverbauung, als WMS, WFS und OGC API Features. Teil der hochwertigen Datensätze nach EU-Recht.
+summary: "Ein Dutzend Geodienste des Bundes nach demselben Muster: aktuelle Pegel und Niederschläge, Gefahrenzonen der Wildbach- und Lawinenverbauung, Bodenkarte, Wald, Radon, Umgebungslärm und INVEKOS. Als WMS, WFS und OGC API Features."
 provider:
   name: BMLUK / LFRZ
   level: bund
@@ -9,10 +9,10 @@ commercial: false
 urls:
   home: https://gis.lfrz.gv.at/api/geodata/i000901/ogc/features/v1/
 api:
-  endpoint: https://gis.lfrz.gv.at/api/geodata/i000901/ogc/features/v1/collections/{Ebene}/items?limit={Anzahl}
+  endpoint: https://gis.lfrz.gv.at/api/geodata/{dienst}/ogc/features/v1/collections/{ebene}/items?f=application/json&limit={anzahl}
   test: https://gis.lfrz.gv.at/api/geodata/i000901/ogc/features/v1/collections/i000901:wlv_ereignisse/items?limit=1&f=application/json
-  docs_note: Folgt dem Standard OGC API Features. Die Einstiegsadresse verlinkt alle Ebenen
-  note: "Das Beispiel holt ein dokumentiertes Ereignis der Wildbach- und Lawinenverbauung. Alle Ebenen: https://gis.lfrz.gv.at/api/geodata/i000901/ogc/features/v1/collections?f=json"
+  docs_note: Folgt dem Standard OGC API Features. Eine Seite mit allen Diensten gibt es nicht, die Nummern stehen in den Abfragen dieses Eintrags.
+  note: "Das Beispiel holt ein dokumentiertes Ereignis der Wildbach- und Lawinenverbauung (Dienst i000901). Die Ebenen eines Dienstes: https://gis.lfrz.gv.at/api/geodata/i000901/ogc/features/v1/collections?f=application/json"
   evidence:
     kind: response
 access:
@@ -26,18 +26,33 @@ region: AT
 tags:
   - wasser
   - naturgefahren
+  - boden
+  - wald
   - geodaten
 keywords:
+  - gefahrenzonen
+  - pegel
+  - wasserstand
+  - grundwasser
+  - niederschlag
+  - bodenkarte
+  - waldkarte
+  - schutzwald
+  - radon
+  - lawinen
+  - wildbach
   - natural hazards
-  - flood zones
-  - protected areas
-  - agriculture
-  - wms
-  - wfs
-  - hochwasserzonen
+  - river level
+  - soil map
 describe:
   - kind: wms
     url: https://gis.lfrz.gv.at/api/geodata/i000501/wms?service=WMS&request=GetCapabilities
+  - kind: wms
+    url: https://inspire.lfrz.gv.at/000901/wms?version=1.3.0&request=GetCapabilities&service=WMS
+  - kind: wms
+    url: https://inspire.lfrz.gv.at/000604/wms?version=1.3.0&request=GetCapabilities&service=WMS
+  - kind: wms
+    url: https://inspire.lfrz.gv.at/000606/wms?version=1.3.0&request=GetCapabilities&service=WMS
 provenance:
   source: seed
   generated: llm

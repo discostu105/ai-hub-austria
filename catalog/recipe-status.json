@@ -23,6 +23,42 @@
       "checked": "2026-12-26T10:15:08.568Z"
     }
   },
+  "bev-hoehenmodell": {
+    "Datei einer Kachel mit Nutzungsbedingungen": {
+      "ok": true,
+      "checked": "2026-12-26T21:08:27.401Z"
+    }
+  },
+  "bev-stichtagsdaten": {
+    "Verzeichnis der Ausgaben": {
+      "ok": true,
+      "checked": "2026-12-26T21:08:27.401Z"
+    },
+    "Dateien einer Ausgabe": {
+      "ok": true,
+      "checked": "2026-12-26T21:08:27.401Z"
+    }
+  },
+  "bevoelkerung-raster-zaehlsprengel": {
+    "Verzeichnis aller Dateien": {
+      "ok": true,
+      "checked": "2026-12-26T21:08:27.401Z"
+    },
+    "Adresse einer Datei": {
+      "ok": true,
+      "checked": "2026-12-26T21:08:27.401Z"
+    }
+  },
+  "breitband-verfuegbarkeit": {
+    "Aktuelle Dateien und ihre Adressen": {
+      "ok": true,
+      "checked": "2026-12-26T21:08:27.401Z"
+    },
+    "Ebenen des Kartendienstes": {
+      "ok": true,
+      "checked": "2026-12-26T21:08:27.401Z"
+    }
+  },
   "data-gv-at": {
     "Datensätze suchen": {
       "ok": true,
@@ -117,6 +153,12 @@
       "checked": "2026-12-26T10:15:08.568Z"
     }
   },
+  "invekos-agrarflaechen": {
+    "Felder mit Feldfrucht in einem Ausschnitt": {
+      "ok": true,
+      "checked": "2026-12-26T21:08:27.401Z"
+    }
+  },
   "kulturpool": {
     "Kulturobjekte suchen": {
       "ok": true,
@@ -138,13 +180,21 @@
     }
   },
   "lfrz-inspire-geodienste": {
+    "Ebenen eines Dienstes": {
+      "ok": true,
+      "checked": "2026-12-26T21:08:27.401Z"
+    },
+    "Aktuelle Wasserstände und Durchflüsse": {
+      "ok": true,
+      "checked": "2026-12-26T21:08:27.401Z"
+    },
+    "Gefahrenzonen der Wildbachverbauung in einem Ausschnitt": {
+      "ok": true,
+      "checked": "2026-12-26T21:08:27.401Z"
+    },
     "Wildbach- und Lawinenereignisse in einem Ausschnitt": {
       "ok": true,
-      "checked": "2026-12-26T10:15:08.568Z"
-    },
-    "Liste der Ebenen": {
-      "ok": true,
-      "checked": "2026-12-26T10:15:08.568Z"
+      "checked": "2026-12-26T21:08:27.401Z"
     }
   },
   "linz-ag-linien-efa": {
@@ -165,6 +215,12 @@
     "Alle Warnungen für Österreich": {
       "ok": true,
       "checked": "2026-12-26T10:15:08.568Z"
+    }
+  },
+  "mobilitaetsverbuende-fahrplandaten": {
+    "Liste aller Datensätze ohne Anmeldung": {
+      "ok": true,
+      "checked": "2026-12-26T21:08:27.401Z"
     }
   },
   "nextbike-gbfs": {
@@ -191,6 +247,12 @@
     "Nächste Abfahrten": {
       "ok": true,
       "checked": "2026-12-26T10:15:08.568Z"
+    }
+  },
+  "oebb-open-data": {
+    "Seite mit dem aktuellen GTFS-Fahrplan": {
+      "ok": true,
+      "checked": "2026-12-26T21:08:27.401Z"
     }
   },
   "oenb-statistik-webservice": {
@@ -225,6 +287,16 @@
     "Kürzel der Bundesländer": {
       "ok": true,
       "checked": "2026-12-26T10:15:08.568Z"
+    }
+  },
+  "openstreetmap-oesterreich": {
+    "Orte einer Art in einer Gemeinde": {
+      "ok": true,
+      "checked": "2026-12-26T21:08:27.401Z"
+    },
+    "Stand der täglichen Datei für ganz Österreich": {
+      "ok": true,
+      "checked": "2026-12-26T21:08:27.401Z"
     }
   },
   "operation-point": {
@@ -312,11 +384,25 @@
   "statistik-austria-regionale-gliederungen": {
     "Gemeinde an einem Punkt": {
       "ok": true,
-      "checked": "2026-12-26T10:15:08.568Z"
+      "checked": "2026-12-26T21:08:27.401Z"
     },
     "Gemeinde nach Namen": {
       "ok": true,
-      "checked": "2026-12-26T10:15:08.568Z"
+      "checked": "2026-12-26T21:08:27.401Z"
+    },
+    "Zählsprengel an einem Punkt": {
+      "ok": true,
+      "checked": "2026-12-26T21:08:27.401Z"
+    }
+  },
+  "statistik-austria-unfallatlas": {
+    "Unfälle rund um einen Punkt": {
+      "ok": true,
+      "checked": "2026-12-26T21:08:27.401Z"
+    },
+    "Kartenbild der Unfälle eines Jahres": {
+      "ok": true,
+      "checked": "2026-12-26T21:08:27.401Z"
     }
   },
   "ted-ausschreibungen": {
@@ -333,6 +419,18 @@
     "Lehrveranstaltungen suchen": {
       "ok": true,
       "checked": "2026-12-26T10:15:08.568Z"
+    }
+  },
+  "ueberflutungsflaechen-hochwasser": {
+    "Ausgaben und ihre Adressen": {
+      "ok": true,
+      "checked": "2026-12-26T21:08:27.401Z"
+    }
+  },
+  "umgebungslaerm-oesterreich": {
+    "Lärmzonen in einem Ausschnitt": {
+      "ok": true,
+      "checked": "2026-12-26T21:08:27.401Z"
     }
   },
   "vies-uid-pruefung": {
@@ -389,6 +487,12 @@
     "Liste der Haltepunkte": {
       "ok": true,
       "checked": "2026-12-26T10:15:08.568Z"
+    }
+  },
+  "wiener-linien-gtfs": {
+    "Eine Tabelle des Fahrplans": {
+      "ok": true,
+      "checked": "2026-12-26T21:08:27.401Z"
     }
   }
 }

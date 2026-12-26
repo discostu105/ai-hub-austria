@@ -1,0 +1,24 @@
+calls:
+  - name: Verzeichnis der Ausgaben
+    url: https://data.bev.gv.at/geonetwork/srv/atom/describe/service?uuid=68cb9fac-e9ca-4366-b41f-79195fd31360
+    params: {}
+    returns:
+      entry.title: "Produkt mit Stichtag, zum Beispiel Adresse Relationale Tabellen Stichtag 01.10.2026"
+      entry.link: "Feed der Ausgabe (rel: alternate), darin stehen die Adressen der Dateien"
+      entry.rights: Nutzungsbedingungen
+    expect_text: Adresse Relationale Tabellen Stichtag
+  - name: Dateien einer Ausgabe
+    url: https://data.bev.gv.at/geonetwork/srv/atom/describe/dataset?spatial_dataset_identifier_code=https://doi.org/10.48677/{kennung}&language=de
+    params:
+      kennung: { hint: Letzter Teil der DOI der Ausgabe aus dem Verzeichnis., example: 040eebd0-d462-4eb0-b2a6-9ed778b83ac8 }
+    returns:
+      entry.link: Adresse der Datei
+    expect_text: https://data.bev.gv.at/download/
+pitfalls:
+  - "data.gv.at verlinkt für viele Produkte des BEV alte Dateien, beim Kataster aus den Jahren 2021 bis 2023. Den neuesten Stichtag nennt nur der Katalog des BEV."
+  - "Das Adressregister des letzten Stichtags liegt immer unter derselben Adresse: https://data.bev.gv.at/download/Adressregister/Adresse_Relationale_Tabellen_Stichtagsdaten.zip (119 MB, CSV mit Strichpunkt)."
+  - "Der Kataster steht nicht im Verzeichnis. Je Bundesland gibt es ihn nach diesem Muster: https://data.bev.gv.at/download/Kataster/shp/20261001/KAT_DKM_Burgenland_SHP_20261001.zip, ebenso mit dxf. Stichtage sind der 1. April und der 1. Oktober. Ganz Österreich als GeoPackage hat 35 GB: https://data.bev.gv.at/download/Kataster/gpkg/national/KAT_DKM_GST_epsg31287_20261001.gpkg"
+  - "Nach Titel sucht der CSW-Dienst unter https://data.bev.gv.at/geonetwork/srv/ger/csw mit constraint=Title like 'Kataster*' und sortBy=Date:D. Steht im User-Agent das Wort bot, antwortet er mit einer NullPointerException statt mit Treffern."
+  - "In ADRESSE.csv gelten RW und HW je Zeile in einem anderen Koordinatensystem, es steht in der Spalte EPSG (31254, 31255 oder 31256)."
+  - "Die Tabelle ADRESSE enthält auch den Zählsprengel, ADRESSE_GST verbindet Adressen mit Grundstücken."
+  - "Beim Weitergeben von Adressen verlangt das BEV den Hinweis © Österreichisches Adressregister, Stichtagsdaten vom, mit dem Datum."
