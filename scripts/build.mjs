@@ -649,7 +649,7 @@ ANTI JOIN '${before.url}' USING (id);`) : ''}
 <p>Die Angaben stammen von data.gv.at. Wie du die Daten selbst verwenden darfst, sagt die Spalte <code>lizenz</code>.</p>`);
 }
 
-function developersPage(items, resourceCount, snapshots) {
+function developersPage(items, resourceCount, snapshots, datasets) {
   const sample = items.find((e) => e.id === 'wiener-linien-echtzeit') ?? items[0];
   // Long addresses may break after a slash, never inside a word.
   const row = (path, what) => `<div><dt><a href="../${path}"><code>/${path.replaceAll('/', '/<wbr>')}</code></a></dt><dd>${what}</dd></div>`;
@@ -665,12 +665,14 @@ function developersPage(items, resourceCount, snapshots) {
       lede: 'Alles, was diese Seite zeigt, gibt es auch maschinenlesbar. Ohne Anmeldung, ohne Schlüssel, einmal täglich neu gebaut.',
       body: `${section('start', 'Gleich ausprobieren', `<p>Dieser Aufruf listet die Namen aller APIs im Katalog.</p>
 ${codeBox('Shell', `curl -s ${SITE_URL}/api/v1/catalog.json \\\n  | jq '.entries[] | select(.type == "api") | .name'`)}`)}
-${section('mcp', 'MCP-Server', `<p>Damit durchsucht ein KI-Assistent den Katalog selbst, in ganzen Fragen auf Deutsch oder Englisch: <code>search_catalog</code>, <code>search_resources</code>, <code>get_entry</code> und <code>list_related</code>.</p>
+${section('mcp', 'MCP-Server', `<p>Damit durchsucht ein KI-Assistent den Katalog selbst, in ganzen Fragen auf Deutsch oder Englisch: <code>search_catalog</code>, <code>search_resources</code>, <code>get_entry</code> und <code>list_related</code>.</p>${datasets ? `
+<p><code>search_resources</code> durchsucht neben den Quellen des Katalogs auch ${num(datasets)} einzelne Datensätze von data.gv.at und nennt zu jedem Link, Lizenz und Datum. Jahrgänge desselben Datensatzes sind zusammengefasst.</p>` : ''}
+<p>Passt nichts gut, steht in der Antwort <code>"match": "weak"</code>, dazu die Wörter, die nirgends vorkommen.</p>
 <p>Einige Quellen fragt der Server auch gleich selbst ab und antwortet mit Live-Daten:</p>
 <dl class="paths">${Object.entries(LIVE_FOR).map(([id, tools]) => `<div><dt>${tools.map((t) => `<code>${t}</code>`).join('<br>')}</dt><dd><a href="../e/${id}/">${esc(items.find((e) => e.id === id)?.name ?? id)}</a></dd></div>`).join('')}</dl>
 ${MCP_URL ? `${codeBox('Claude Code', `claude mcp add --transport http ${key} ${MCP_URL}`)}
 ${codeBox('Konfiguration als JSON', JSON.stringify({ mcpServers: { [key]: { type: 'http', url: MCP_URL } } }, null, 2))}` : `<p>Der Server liegt im <a href="${esc(config.repo)}/tree/main/mcp">Repository</a> und lässt sich selbst betreiben.</p>`}`)}
-${MCP_URL ? section('suche', 'Suche ohne MCP', `<p>Dieselbe Suche als einfacher Aufruf. Neben <code>q</code> gibt es <code>type</code>, <code>auth</code> und <code>limit</code>.</p>
+${MCP_URL ? section('suche', 'Suche ohne MCP', `<p>Dieselbe Suche als einfacher Aufruf. Neben <code>q</code> gibt es <code>type</code>, <code>auth</code> und <code>limit</code>. Passende Datensätze von data.gv.at stehen in <code>matching_datasets</code>.</p>
 ${codeBox('Shell', `curl -s "${new URL('/api/v1/search', MCP_URL)}?q=Wettervorhersage+Graz&auth=none"`)}`) : ''}
 ${MCP_URL ? section('orte', 'Orte zu Schlüsseln', `<p>Jede Quelle benennt Orte anders. Dieser Aufruf nimmt den Namen einer Gemeinde oder eines Wiener Bezirks und liefert Gemeindekennziffer, Koordinaten in beiden Reihenfolgen, Ausschnitt, Einwohnerzahl und die nächsten Wetterstationen. Für Agenten gibt es dasselbe als <code>resolve_place</code>.</p>
 ${codeBox('Shell', `curl -s "${new URL('/api/v1/ort', MCP_URL)}?q=Graz"`)}
@@ -1253,7 +1255,8 @@ function llmsTxt(items, full, snapshots) {
 - MCP server (best way, no key): ${MCP_URL}
   Search, details of every entry, and live answers: Vienna departures, weather, Austrian law, electricity and fuel prices, companies.
 - Without MCP: GET ${new URL('/api/v1/search', MCP_URL)}?q=weather+forecast+vienna
-  Whole questions in German or English. Optional: type (api, data-service, project), auth (none, api-key, registration), limit.` : '';
+  Whole questions in German or English. Optional: type (api, data-service, project), auth (none, api-key, registration), limit.
+  "match": "weak" means nothing fits well, "missing" lists the words that were not found. "matching_datasets" are single datasets at data.gv.at with link and licence; the MCP tool search_resources finds more of them.` : '';
   return `# ${config.title}
 
 > Catalog of APIs, open data services and projects related to Austria, maintained automatically and checked daily. Texts are German.
@@ -1350,7 +1353,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   // Words of all entries and resources, looked up by the MCP server and /api/v1/search.
   writeFileSync(join(DIST, 'api', 'v1', 'search-index.json'), JSON.stringify({ generated: new Date().toISOString(), index: buildIndex(items, index, PLACES) }));
   // The same for the datasets of data.gv.at, plus one line per dataset with title, licence and links.
-  const single = buildDatasets(loadSearchList(), index, PLACES);
+  const searchList = loadSearchList();
+  const single = buildDatasets(searchList, index, PLACES);
   writeFileSync(join(DIST, 'api', 'v1', 'datensatzsuche.json'), JSON.stringify(single.index));
   writeFileSync(join(DIST, 'api', 'v1', 'datensatzsuche.ndjson'), single.lines);
   cpSync(join(CATALOG, 'schema.json'), join(DIST, 'api', 'v1', 'schema.json'));
@@ -1415,7 +1419,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   writeJson(join(DIST, 'api', 'v1', 'lebensdauer.json'), { generated: new Date().toISOString(), ...lifespan });
   const deadLinks = readJson(join(CATALOG, 'links.json'));
   writeJson(join(DIST, 'api', 'v1', 'tote-links.json'), deadLinks);
-  for (const [dir, html] of [['entwickler', developersPage(items, index.length, snapshots)], ['ueber', aboutPage(items)], ['einstieg', introPage({ h, items, mcpUrl: MCP_URL })], ['lebensdauer', lifespanPage(lifespan)], ['tote-links', deadLinksPage(deadLinks)], ['aenderungen', changesPage(items, byId, events, changeLog.since)]]) {
+  for (const [dir, html] of [['entwickler', developersPage(items, index.length, snapshots, searchList.datasets.length)], ['ueber', aboutPage(items)], ['einstieg', introPage({ h, items, mcpUrl: MCP_URL })], ['lebensdauer', lifespanPage(lifespan)], ['tote-links', deadLinksPage(deadLinks)], ['aenderungen', changesPage(items, byId, events, changeLog.since)]]) {
     mkdirSync(join(DIST, dir), { recursive: true });
     writeFileSync(join(DIST, dir, 'index.html'), html);
   }

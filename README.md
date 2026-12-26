@@ -106,7 +106,15 @@ Die Suche (`mcp/search.mjs`) versteht ganze Fragen auf Deutsch und Englisch. Der
 - Fehlt ein Wort, sinkt der Rang, der Treffer bleibt. Seltene Wörter zählen mehr.
 - Übersetzungen und Synonyme stehen in `mcp/words.mjs`, Suchwörter je Eintrag im Feld `keywords`. Zusammengesetzte Wörter werden zerlegt.
 - Orte verschieben den Rang: Österreichweite Quellen bleiben, Einträge anderer Länder fallen zurück.
+- Jeder Treffer trägt, wie viel der Frage er abdeckt. Liegt der beste unter 0,6, meldet die Antwort `match: "weak"`, nennt die Wörter, die nirgends vorkommen, und zeigt höchstens drei Treffer.
 - `test/fixtures/questions.json` enthält Fragen, wie Agenten sie stellen. Bei jeder muss die richtige Quelle unter den ersten drei stehen. Findet die Suche etwas nicht, gehört die Frage dort hinein.
+
+`search_resources` durchsucht zusätzlich die einzelnen Datensätze von data.gv.at (`mcp/datasets.mjs`).
+
+- `npm run links` schreibt einmal pro Woche `catalog/datensatzsuche.json`: nur Zeilen mit Daten zum Auswerten, ohne Gemeindebudgets, Dokumente und Kundmachungen. Ist die neue Liste nicht einmal halb so lang wie die alte, bleibt die alte.
+- Der Build macht daraus zwei Dateien: `api/v1/datensatzsuche.json` ist das Wortverzeichnis, `api/v1/datensatzsuche.ndjson` hat eine Zeile je Datensatz. Der Worker liest nur die Zeilen der Treffer, sonst reicht die Rechenzeit des Free-Plans nicht.
+- Jahrgänge desselben Datensatzes ergeben einen Treffer. Steht ein Jahr in der Frage, führt der Link auf diesen Jahrgang.
+- `test/fixtures/datensatz-fragen.json` enthält Fragen mit dem erwarteten Titel und solche, zu denen es nichts gibt.
 
 Ohne MCP geht dieselbe Suche mit `GET /api/v1/search?q=…` (`type`, `auth`, `limit`).
 
